@@ -6,10 +6,9 @@ const sessionConfig = {
     saveUninitialized:false,
     cookie:{
         maxAge:1000 *60*60*24,
-        secure: process.env.ENVIRONMENT === 'production'? true : false,
+        secure: process.env.ENVIRONMENT === 'production',
         httpOnly:true,
-        
-
+        sameSite: process.env.ENVIRONMENT === 'production' ? 'none' : 'lax'
     }
 }
 export default sessionConfig
