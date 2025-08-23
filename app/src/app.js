@@ -3,6 +3,7 @@ import session from 'express-session'
 import dotenv from 'dotenv'
 import sConfig from './config/session.js'
 import corsMiddleware from './config/cors.js'
+import errorHandler from './middlewares/errorHandler.js'
 dotenv.config()
 
 import  userRoutes from './routes/userRoutes.js'
@@ -17,6 +18,7 @@ app.use(session(sConfig))
 //Routes
 app.use('/v1/auth', userRoutes)
 
+app.use(errorHandler)
 
 export default app
 
